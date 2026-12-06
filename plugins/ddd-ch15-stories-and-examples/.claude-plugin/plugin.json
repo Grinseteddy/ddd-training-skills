@@ -1,0 +1,18 @@
+{
+  "name": "ddd-ch15-stories-and-examples",
+  "version": "1.0.0",
+  "description": "Chapter 15: user stories from the knowledge graph and Example Mapping interpretation.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "user-stories",
+    "example-mapping",
+    "bdd"
+  ]
+}

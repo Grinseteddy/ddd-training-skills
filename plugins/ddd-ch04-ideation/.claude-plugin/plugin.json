@@ -1,0 +1,19 @@
+{
+  "name": "ddd-ch04-ideation",
+  "version": "1.0.0",
+  "description": "Chapter 4, Ideation Process: brainstorm participant, Devil's Advocate, Business Model Canvas and Impact Map critics.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "ideation",
+    "brainstorming",
+    "business-model-canvas",
+    "impact-mapping"
+  ]
+}

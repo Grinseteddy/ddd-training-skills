@@ -1,0 +1,19 @@
+{
+  "name": "ddd-ch09-event-modeling",
+  "version": "1.0.0",
+  "description": "Chapter 9, Event Modeling: author Event Models, derive invariants, screen flows, Arazzo workflows and prototypes.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "event-modeling",
+    "arazzo",
+    "screen-flow",
+    "prototype"
+  ]
+}

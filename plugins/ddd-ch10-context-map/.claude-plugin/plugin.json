@@ -1,0 +1,17 @@
+{
+  "name": "ddd-ch10-context-map",
+  "version": "1.0.0",
+  "description": "Chapter 10, Context Map: draw context maps from EventStorming boards, check them, and write Bounded Context Canvases.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "context-map",
+    "bounded-context-canvas"
+  ]
+}

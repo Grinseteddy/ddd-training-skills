@@ -1,0 +1,18 @@
+{
+  "name": "ddd-ch08-eventstorming",
+  "version": "1.0.0",
+  "description": "Chapter 8, EventStorming: seed events, interpret boards, find pivotal events and invariants.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "eventstorming",
+    "domain-events",
+    "invariants"
+  ]
+}

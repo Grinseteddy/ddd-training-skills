@@ -1,0 +1,19 @@
+{
+  "name": "ddd-ch16-service-implementation",
+  "version": "1.0.0",
+  "description": "Chapter 16: implement one bounded context as a tested service, from aggregates to adapters, with Fagan and OWASP reviews.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "implementation",
+    "tdd",
+    "hexagonal",
+    "security-review"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "ddd-modeling-pipeline",
+  "version": "0.2.0",
+  "description": "Guided 11-step Synergetic Blueprint pipeline: critique or generate each modelling artifact (brainstorm, capability map, core domain chart, Wardley map, domain story, visual glossary, EventStorming, event model, context map) and grow one knowledge graph across all of them.",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "eventstorming",
+    "domain-storytelling",
+    "knowledge-graph",
+    "wardley",
+    "capability-map"
+  ],
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi"
+}

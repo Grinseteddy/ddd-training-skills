@@ -1,0 +1,18 @@
+{
+  "name": "ddd-ch05-capability-core-domain",
+  "version": "1.0.0",
+  "description": "Chapter 5, Capability Map and Core Domain: capability map, Core Domain Chart and Wardley Map critics, plus a Core Domain Chart renderer.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "capability-map",
+    "core-domain-chart",
+    "wardley-map"
+  ]
+}

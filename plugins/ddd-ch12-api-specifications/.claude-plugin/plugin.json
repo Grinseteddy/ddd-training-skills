@@ -1,0 +1,19 @@
+{
+  "name": "ddd-ch12-api-specifications",
+  "version": "1.0.0",
+  "description": "Chapter 12, API Specifications: API landscape proposals, OpenAPI, AsyncAPI and protobuf authoring.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "openapi",
+    "asyncapi",
+    "protobuf",
+    "api-design"
+  ]
+}

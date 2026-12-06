@@ -1,0 +1,200 @@
+{
+  "name": "ddd-training-skills",
+  "owner": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "metadata": {
+    "description": "Skills from the book 'DDD Meets AI' by Annegret Junker, one plugin per chapter, from ideation to an implemented service.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ddd-ch04-ideation",
+      "source": "./plugins/ddd-ch04-ideation",
+      "description": "Chapter 4, Ideation Process: brainstorm participant, Devil's Advocate, Business Model Canvas and Impact Map critics.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "ideation",
+        "brainstorming",
+        "business-model-canvas",
+        "impact-mapping"
+      ]
+    },
+    {
+      "name": "ddd-ch05-capability-core-domain",
+      "source": "./plugins/ddd-ch05-capability-core-domain",
+      "description": "Chapter 5, Capability Map and Core Domain: capability map, Core Domain Chart and Wardley Map critics, plus a Core Domain Chart renderer.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "capability-map",
+        "core-domain-chart",
+        "wardley-map"
+      ]
+    },
+    {
+      "name": "ddd-ch06-domain-storytelling",
+      "source": "./plugins/ddd-ch06-domain-storytelling",
+      "description": "Chapter 6, Domain Storytelling: seed, critique and interpret domain stories, find bounded contexts in them, and build styled prototypes.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "domain-storytelling",
+        "bounded-context",
+        "prototype"
+      ]
+    },
+    {
+      "name": "ddd-ch07-visual-glossary",
+      "source": "./plugins/ddd-ch07-visual-glossary",
+      "description": "Chapter 7, Visual Glossary: interpret and update visual glossaries and check them against domain stories and API schemas.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "visual-glossary",
+        "ubiquitous-language",
+        "schema"
+      ]
+    },
+    {
+      "name": "ddd-ch08-eventstorming",
+      "source": "./plugins/ddd-ch08-eventstorming",
+      "description": "Chapter 8, EventStorming: seed events, interpret boards, find pivotal events and invariants.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "eventstorming",
+        "domain-events",
+        "invariants"
+      ]
+    },
+    {
+      "name": "ddd-ch09-event-modeling",
+      "source": "./plugins/ddd-ch09-event-modeling",
+      "description": "Chapter 9, Event Modeling: author Event Models, derive invariants, screen flows, Arazzo workflows and prototypes.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "event-modeling",
+        "arazzo",
+        "screen-flow",
+        "prototype"
+      ]
+    },
+    {
+      "name": "ddd-ch10-context-map",
+      "source": "./plugins/ddd-ch10-context-map",
+      "description": "Chapter 10, Context Map: draw context maps from EventStorming boards, check them, and write Bounded Context Canvases.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "context-map",
+        "bounded-context-canvas"
+      ]
+    },
+    {
+      "name": "ddd-ch11-knowledge-graph-adrs",
+      "source": "./plugins/ddd-ch11-knowledge-graph-adrs",
+      "description": "Chapter 11, Knowledge Graph and Lightweight ADRs: domain knowledge graph, ADR and principles ingestion, architecture questions.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "knowledge-graph",
+        "rdf",
+        "adr",
+        "architecture"
+      ]
+    },
+    {
+      "name": "ddd-ch12-api-specifications",
+      "source": "./plugins/ddd-ch12-api-specifications",
+      "description": "Chapter 12, API Specifications: API landscape proposals, OpenAPI, AsyncAPI and protobuf authoring.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "openapi",
+        "asyncapi",
+        "protobuf",
+        "api-design"
+      ]
+    },
+    {
+      "name": "ddd-ch13-domain-model",
+      "source": "./plugins/ddd-ch13-domain-model",
+      "description": "Chapter 13: domain model code from a Visual Glossary and a knowledge graph that includes the API specs.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "domain-model",
+        "knowledge-graph"
+      ]
+    },
+    {
+      "name": "ddd-ch15-stories-and-examples",
+      "source": "./plugins/ddd-ch15-stories-and-examples",
+      "description": "Chapter 15: user stories from the knowledge graph and Example Mapping interpretation.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "user-stories",
+        "example-mapping",
+        "bdd"
+      ]
+    },
+    {
+      "name": "ddd-ch16-service-implementation",
+      "source": "./plugins/ddd-ch16-service-implementation",
+      "description": "Chapter 16: implement one bounded context as a tested service, from aggregates to adapters, with Fagan and OWASP reviews.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "implementation",
+        "tdd",
+        "hexagonal",
+        "security-review"
+      ]
+    },
+    {
+      "name": "ddd-legacy-discovery",
+      "source": "./plugins/ddd-legacy-discovery",
+      "description": "Legacy discovery: dig domain concepts out of an existing API, step by step and with evidence.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "legacy",
+        "discovery",
+        "api"
+      ]
+    },
+    {
+      "name": "exact-coding",
+      "source": "./plugins/exact-coding",
+      "description": "EXACT Coding: predictive TDD loop (test list, red, green, refactor), example mapping and isolated refactoring, as used by the Chapter 15 and 16 samples.",
+      "version": "1.0.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "tdd",
+        "exact-coding",
+        "refactoring"
+      ]
+    },
+    {
+      "name": "ddd-modeling-pipeline",
+      "source": "./plugins/ddd-modeling-pipeline",
+      "description": "Guided 11-step Synergetic Blueprint pipeline: critique or generate each modelling artifact (brainstorm, capability map, core domain chart, Wardley map, domain story, visual glossary, EventStorming, event model, context map) and grow one knowledge graph across all of them.",
+      "version": "0.2.0",
+      "category": "domain-driven-design",
+      "keywords": [
+        "ddd",
+        "domain-driven-design",
+        "eventstorming",
+        "domain-storytelling",
+        "knowledge-graph",
+        "wardley",
+        "capability-map"
+      ]
+    }
+  ]
+}

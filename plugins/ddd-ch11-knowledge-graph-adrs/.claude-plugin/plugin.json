@@ -1,0 +1,19 @@
+{
+  "name": "ddd-ch11-knowledge-graph-adrs",
+  "version": "1.0.0",
+  "description": "Chapter 11, Knowledge Graph and Lightweight ADRs: domain knowledge graph, ADR and principles ingestion, architecture questions.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "knowledge-graph",
+    "rdf",
+    "adr",
+    "architecture"
+  ]
+}

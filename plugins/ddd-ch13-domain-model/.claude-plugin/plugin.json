@@ -1,0 +1,17 @@
+{
+  "name": "ddd-ch13-domain-model",
+  "version": "1.0.0",
+  "description": "Chapter 13: domain model code from a Visual Glossary and a knowledge graph that includes the API specs.",
+  "author": {
+    "name": "Annegret Junker",
+    "url": "https://github.com/Grinseteddy"
+  },
+  "homepage": "https://github.com/Grinseteddy/SamplesDddMeetAi",
+  "repository": "https://github.com/Grinseteddy/ddd-training-skills",
+  "keywords": [
+    "ddd",
+    "domain-driven-design",
+    "domain-model",
+    "knowledge-graph"
+  ]
+}
