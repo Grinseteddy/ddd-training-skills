@@ -14,5 +14,6 @@
     "user-stories",
     "example-mapping",
     "bdd"
-  ]
+  ],
+  "license": "MIT"
 }

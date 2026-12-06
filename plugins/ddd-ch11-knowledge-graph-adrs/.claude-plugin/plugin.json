@@ -15,5 +15,6 @@
     "rdf",
     "adr",
     "architecture"
-  ]
+  ],
+  "license": "MIT"
 }

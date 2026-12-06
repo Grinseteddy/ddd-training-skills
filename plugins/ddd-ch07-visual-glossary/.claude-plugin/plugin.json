@@ -14,5 +14,6 @@
     "visual-glossary",
     "ubiquitous-language",
     "schema"
-  ]
+  ],
+  "license": "MIT"
 }

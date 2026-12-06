@@ -14,5 +14,6 @@
     "tdd",
     "exact-coding",
     "refactoring"
-  ]
+  ],
+  "license": "MIT"
 }

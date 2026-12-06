@@ -15,5 +15,6 @@
     "tdd",
     "hexagonal",
     "security-review"
-  ]
+  ],
+  "license": "MIT"
 }

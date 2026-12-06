@@ -267,5 +267,9 @@ python3 scripts/build_marketplace.py ../SamplesDddMeetAi
 claude plugin validate .
 ```
 
+## License
+
+[MIT](LICENSE)
+
 Bump `VERSION` in `scripts/build_marketplace.py` when you publish a change, so that
 installed copies update.

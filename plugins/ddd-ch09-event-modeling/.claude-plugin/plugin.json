@@ -15,5 +15,6 @@
     "arazzo",
     "screen-flow",
     "prototype"
-  ]
+  ],
+  "license": "MIT"
 }

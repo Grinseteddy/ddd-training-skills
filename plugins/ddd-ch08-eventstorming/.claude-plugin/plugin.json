@@ -14,5 +14,6 @@
     "eventstorming",
     "domain-events",
     "invariants"
-  ]
+  ],
+  "license": "MIT"
 }

@@ -149,6 +149,7 @@ def write_plugin_json(plugin_dir: pathlib.Path, name, description, keywords):
         "homepage": SOURCE_URL,
         "repository": f"https://github.com/Grinseteddy/{MARKETPLACE}",
         "keywords": ["ddd", "domain-driven-design", *keywords],
+        "license": "MIT",
     }
     (plugin_dir / ".claude-plugin").mkdir(parents=True, exist_ok=True)
     (plugin_dir / ".claude-plugin" / "plugin.json").write_text(
@@ -219,6 +220,7 @@ def main():
     pipe_meta = json.loads((pipeline_dir / ".claude-plugin" / "plugin.json").read_text())
     pipe_meta.setdefault("author", OWNER)
     pipe_meta.setdefault("homepage", SOURCE_URL)
+    pipe_meta.setdefault("license", "MIT")
     (pipeline_dir / ".claude-plugin" / "plugin.json").write_text(
         json.dumps(pipe_meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
@@ -328,6 +330,10 @@ def write_readme(out_root: pathlib.Path, catalog):
         "python3 scripts/build_marketplace.py ../SamplesDddMeetAi",
         "claude plugin validate .",
         "```",
+        "",
+        "## License",
+        "",
+        "[MIT](LICENSE)",
         "",
         "Bump `VERSION` in `scripts/build_marketplace.py` when you publish a change, so that",
         "installed copies update.",

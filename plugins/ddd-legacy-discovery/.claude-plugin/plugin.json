@@ -14,5 +14,6 @@
     "legacy",
     "discovery",
     "api"
-  ]
+  ],
+  "license": "MIT"
 }

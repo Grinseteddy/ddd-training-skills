@@ -14,5 +14,6 @@
     "capability-map",
     "core-domain-chart",
     "wardley-map"
-  ]
+  ],
+  "license": "MIT"
 }

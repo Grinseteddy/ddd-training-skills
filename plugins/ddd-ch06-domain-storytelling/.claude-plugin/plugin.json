@@ -14,5 +14,6 @@
     "domain-storytelling",
     "bounded-context",
     "prototype"
-  ]
+  ],
+  "license": "MIT"
 }

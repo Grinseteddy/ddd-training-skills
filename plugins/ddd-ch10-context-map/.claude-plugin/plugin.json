@@ -13,5 +13,6 @@
     "domain-driven-design",
     "context-map",
     "bounded-context-canvas"
-  ]
+  ],
+  "license": "MIT"
 }

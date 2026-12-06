@@ -15,5 +15,6 @@
     "asyncapi",
     "protobuf",
     "api-design"
-  ]
+  ],
+  "license": "MIT"
 }
