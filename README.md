@@ -38,6 +38,73 @@ For a team, add the marketplace to a project's `.claude/settings.json`:
 }
 ```
 
+## Download a single skill as a zip
+
+Every skill is also packaged on its own in [`zip/`](zip), as
+`zip/<plugin>/<skill>.zip`. Each zip holds one folder named after the skill, with its
+`SKILL.md` and any `references/`, `scripts/` and `assets/` beside it. The two skills
+used in the Chapter 4 exercises, for example, are
+[`zip/ddd-ch04-ideation/brainstorm-participant.zip`](zip/ddd-ch04-ideation/brainstorm-participant.zip)
+and [`zip/ddd-ch04-ideation/devils-advocate.zip`](zip/ddd-ch04-ideation/devils-advocate.zip).
+
+In the Claude apps (claude.ai and Claude Desktop), open *Plugins* in the sidebar →
+*Add* → *Upload plugin* and pick the zip (older layouts: *Customize* → *Skills* → *+* →
+*Upload a skill*). See [Use skills in Claude](https://support.claude.com/en/articles/12512180).
+
+## Use the skills outside Claude
+
+The skills follow the open [Agent Skills](https://agentskills.io) format: a folder
+with a `SKILL.md` file. Most AI tools now read that format directly, so the usual way in
+is to unzip the skill into the folder the tool scans. The folder name must match the
+skill's `name`.
+
+### Coding agents
+
+Unzip into one of these folders. `.agents/skills/` works in all four tools.
+
+| Tool | In a project (shared through Git) | For you, in every project |
+|---|---|---|
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) (cloud agent, CLI, VS Code) | `.github/skills/`, `.agents/skills/` or `.claude/skills/` | `~/.copilot/skills/` or `~/.agents/skills/` |
+| [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills) (CLI, IDE extension, app) | `.agents/skills/` | `~/.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/` or `.agents/skills/` | `~/.gemini/skills/` or `~/.agents/skills/` |
+| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/` or `.agents/skills/` (also reads `.claude/skills/`) | `~/.cursor/skills/` or `~/.agents/skills/` |
+
+For example, to give every agent in a project the Devil's Advocate skill:
+
+```
+mkdir -p .agents/skills
+unzip zip/ddd-ch04-ideation/devils-advocate.zip -d .agents/skills
+```
+
+Gemini CLI can also install straight from this repository:
+`gemini skills install https://github.com/Grinseteddy/ddd-training-skills --path plugins/ddd-ch04-ideation/skills/devils-advocate`.
+
+### Chat apps
+
+- **ChatGPT** (Business, Enterprise and Edu workspaces): in the sidebar open *Plugins* →
+  *Skills* → *Create* → *Upload from your computer* and pick the zip. If upload is greyed
+  out, a workspace admin has to turn on *Enable skill uploading*.
+  See [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+- **Gemini app** (personal Google accounts): Gems are being replaced by skills. Open
+  *Customize* → *Skills*. For a skill that is only a `SKILL.md`, import that file (web app
+  and Mac app). For a skill with `references/`, unzip it and upload the whole folder with
+  *Replace skill*. See [About the transition from Gems to skills](https://support.google.com/gemini/answer/18560919).
+- **Any other assistant** (a ChatGPT custom GPT or project, Microsoft Copilot, Le Chat, a
+  local model): paste the body of `SKILL.md`, everything below the `---` front matter,
+  into the system prompt or custom instructions, and attach the files in `references/` as
+  knowledge files. The front matter `description` tells you when to use it.
+
+Things that don't travel everywhere:
+
+- Scripts in `scripts/` only run in tools that can execute code (the coding agents
+  above, ChatGPT with code execution). Elsewhere, the skill falls back to its written
+  instructions.
+- A few skills mention Claude-specific tools or other skills by name. Other tools ignore
+  those hints or ask you instead.
+- Several chapters carry their own version of a skill with the same name, such as
+  `devils-advocate` in `ddd-ch04-ideation` and `ddd-modeling-pipeline`. Install only one
+  of them per folder.
+
 ## Plugins
 
 | Plugin | Skills | Covers |
@@ -266,6 +333,9 @@ git clone --depth 1 https://github.com/Grinseteddy/SamplesDddMeetAi ../SamplesDd
 python3 scripts/build_marketplace.py ../SamplesDddMeetAi
 claude plugin validate .
 ```
+
+This also rebuilds the zips in `zip/`. To rebuild only the zips from `plugins/`, run
+`python3 scripts/build_marketplace.py --zips-only`.
 
 ## License
 
