@@ -14,7 +14,13 @@ What it does:
     .claude/skills (identical copies are merged into one),
   * the ready-made ddd-modeling-pipeline plugin (unpacked from plugin/*.zip),
   * .claude-plugin/marketplace.json listing all of them,
+  * zip/<plugin-name>/<skill-name>.zip, one zip per skill for upload to Claude.ai,
+    ChatGPT, Gemini and other tools that read the Agent Skills format,
   * README.md with install instructions and the skill catalog.
+
+To rebuild only the zips from the plugins/ folder already in this repository:
+
+    python3 scripts/build_marketplace.py --zips-only
 
 Each skill folder is copied whole (SKILL.md, references/, scripts/, assets/).
 The skill folder is named after the `name:` in its frontmatter. When two skills in
@@ -200,11 +206,45 @@ def build_plugin(src_root, out_root, name, folders, description, keywords, pipel
     }
 
 
+ZIP_SKIP = {".DS_Store", "__pycache__"}
+ZIP_DATE = (1980, 1, 1, 0, 0, 0)  # fixed timestamp, so unchanged skills give identical zips
+
+
+def build_zips(out_root: pathlib.Path) -> int:
+    """Write zip/<plugin>/<skill>.zip for every skill under plugins/.
+
+    Each zip holds one top-level folder named after the skill (SKILL.md plus its
+    references/, scripts/ and assets/), the layout Claude.ai, ChatGPT and Gemini expect.
+    """
+    zip_root = out_root / "zip"
+    shutil.rmtree(zip_root, ignore_errors=True)
+    count = 0
+    for skill_md in sorted((out_root / "plugins").glob("*/skills/*/SKILL.md")):
+        skill_dir = skill_md.parent
+        plugin = skill_dir.parent.parent.name
+        target = zip_root / plugin / f"{skill_dir.name}.zip"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        files = sorted(f for f in skill_dir.rglob("*")
+                       if f.is_file() and not ZIP_SKIP.intersection(f.relative_to(skill_dir).parts)
+                       and f.suffix != ".pyc")
+        with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in files:
+                info = zipfile.ZipInfo(f"{skill_dir.name}/{f.relative_to(skill_dir).as_posix()}", ZIP_DATE)
+                info.compress_type = zipfile.ZIP_DEFLATED
+                info.external_attr = (0o755 if f.stat().st_mode & 0o111 else 0o644) << 16
+                z.writestr(info, f.read_bytes())
+        count += 1
+    return count
+
+
 def main():
+    out_root = pathlib.Path(__file__).resolve().parent.parent
+    if sys.argv[1:] == ["--zips-only"]:
+        print(f"Built {build_zips(out_root)} skill zips.")
+        return
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     src_root = pathlib.Path(sys.argv[1]).resolve()
-    out_root = pathlib.Path(__file__).resolve().parent.parent
     shutil.rmtree(out_root / "plugins", ignore_errors=True)
     (out_root / "plugins").mkdir()
 
@@ -257,7 +297,77 @@ def main():
         json.dumps(marketplace, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_readme(out_root, catalog)
     total = sum(len(e) for _, _, e in catalog)
-    print(f"Built {len(plugins)} plugins with {total} skills.")
+    zips = build_zips(out_root)
+    print(f"Built {len(plugins)} plugins with {total} skills and {zips} skill zips.")
+
+
+NON_CLAUDE_SECTION = """\
+## Download a single skill as a zip
+
+Every skill is also packaged on its own in [`zip/`](zip), as
+`zip/<plugin>/<skill>.zip`. Each zip holds one folder named after the skill, with its
+`SKILL.md` and any `references/`, `scripts/` and `assets/` beside it. The two skills
+used in the Chapter 4 exercises, for example, are
+[`zip/ddd-ch04-ideation/brainstorm-participant.zip`](zip/ddd-ch04-ideation/brainstorm-participant.zip)
+and [`zip/ddd-ch04-ideation/devils-advocate.zip`](zip/ddd-ch04-ideation/devils-advocate.zip).
+
+In the Claude apps (claude.ai and Claude Desktop), open *Plugins* in the sidebar →
+*Add* → *Upload plugin* and pick the zip (older layouts: *Customize* → *Skills* → *+* →
+*Upload a skill*). See [Use skills in Claude](https://support.claude.com/en/articles/12512180).
+
+## Use the skills outside Claude
+
+The skills follow the open [Agent Skills](https://agentskills.io) format: a folder
+with a `SKILL.md` file. Most AI tools now read that format directly, so the usual way in
+is to unzip the skill into the folder the tool scans. The folder name must match the
+skill's `name`.
+
+### Coding agents
+
+Unzip into one of these folders. `.agents/skills/` works in all four tools.
+
+| Tool | In a project (shared through Git) | For you, in every project |
+|---|---|---|
+| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) (cloud agent, CLI, VS Code) | `.github/skills/`, `.agents/skills/` or `.claude/skills/` | `~/.copilot/skills/` or `~/.agents/skills/` |
+| [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills) (CLI, IDE extension, app) | `.agents/skills/` | `~/.agents/skills/` |
+| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/` or `.agents/skills/` | `~/.gemini/skills/` or `~/.agents/skills/` |
+| [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/` or `.agents/skills/` (also reads `.claude/skills/`) | `~/.cursor/skills/` or `~/.agents/skills/` |
+
+For example, to give every agent in a project the Devil's Advocate skill:
+
+```
+mkdir -p .agents/skills
+unzip zip/ddd-ch04-ideation/devils-advocate.zip -d .agents/skills
+```
+
+Gemini CLI can also install straight from this repository:
+`gemini skills install https://github.com/Grinseteddy/ddd-training-skills --path plugins/ddd-ch04-ideation/skills/devils-advocate`.
+
+### Chat apps
+
+- **ChatGPT** (Business, Enterprise and Edu workspaces): in the sidebar open *Plugins* →
+  *Skills* → *Create* → *Upload from your computer* and pick the zip. If upload is greyed
+  out, a workspace admin has to turn on *Enable skill uploading*.
+  See [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt).
+- **Gemini app** (personal Google accounts): Gems are being replaced by skills. Open
+  *Customize* → *Skills*. For a skill that is only a `SKILL.md`, import that file (web app
+  and Mac app). For a skill with `references/`, unzip it and upload the whole folder with
+  *Replace skill*. See [About the transition from Gems to skills](https://support.google.com/gemini/answer/18560919).
+- **Any other assistant** (a ChatGPT custom GPT or project, Microsoft Copilot, Le Chat, a
+  local model): paste the body of `SKILL.md`, everything below the `---` front matter,
+  into the system prompt or custom instructions, and attach the files in `references/` as
+  knowledge files. The front matter `description` tells you when to use it.
+
+Things that don't travel everywhere:
+
+- Scripts in `scripts/` only run in tools that can execute code (the coding agents
+  above, ChatGPT with code execution). Elsewhere, the skill falls back to its written
+  instructions.
+- A few skills mention Claude-specific tools or other skills by name. Other tools ignore
+  those hints or ask you instead.
+- Several chapters carry their own version of a skill with the same name, such as
+  `devils-advocate` in `ddd-ch04-ideation` and `ddd-modeling-pipeline`. Install only one
+  of them per folder."""
 
 
 def short(desc: str, limit: int = 220) -> str:
@@ -307,6 +417,8 @@ def write_readme(out_root: pathlib.Path, catalog):
         "}",
         "```",
         "",
+        *NON_CLAUDE_SECTION.split("\n"),
+        "",
         "## Plugins",
         "",
         "| Plugin | Skills | Covers |",
@@ -330,6 +442,9 @@ def write_readme(out_root: pathlib.Path, catalog):
         "python3 scripts/build_marketplace.py ../SamplesDddMeetAi",
         "claude plugin validate .",
         "```",
+        "",
+        "This also rebuilds the zips in `zip/`. To rebuild only the zips from `plugins/`, run",
+        "`python3 scripts/build_marketplace.py --zips-only`.",
         "",
         "## License",
         "",
